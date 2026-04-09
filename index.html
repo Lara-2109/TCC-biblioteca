@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>🌸 TrocaBook 💜</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+  <h1>📚 TrocaBook 💜</h1>
+  <p>Compartilhe livros, ganhe pontos e explore a comunidade!</p>
+
+  <nav>
+    <a href="#">Catálogo</a>
+    <a href="#">Mapa</a>
+    <a href="#">Gamificação</a>
+  </nav>
+</header>
+
+<div class="section">
+  <h2>📚 Catálogo de Livros</h2>
+
+  <div class="filtros">
+    <input id="buscaTitulo" type="text" placeholder="Buscar por título">
+    <input id="buscaAutor" type="text" placeholder="Buscar por autor">
+
+    <select id="buscaGenero">
+      <option>Todos os gêneros</option>
+      <option>Romance</option>
+      <option>Terror</option>
+      <option>Ficção</option>
+    </select>
+
+    <button id="btnBuscar">Buscar</button>
+  </div>
+
+  <div class="livros"></div>
+</div>
+
+<div class="section">
+  <h2>🗺️ Mapa de Livros Próximos</h2>
+  <div id="map"></div>
+</div>
+
+<div class="section">
+  <h2>🏆 Gamificação</h2>
+  <p>Seus pontos: <strong id="pontos">0</strong></p>
+
+  <p>Nível: Iniciante</p>
+  <div class="progress-bar">
+    <div class="progress" id="barra"></div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+</body>
+</html>
