@@ -1,11 +1,15 @@
 {
-  "name": "tcc-biblioteca",
+  "name": "trocabook",
   "version": "1.0.0",
-  "main": "index.js",
+  "description": "Plataforma de comunidade para compra, venda, troca e empréstimo de livros.",
+  "private": true,
+  "type": "module",
   "scripts": {
-    "start": "electron ."
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
   },
   "devDependencies": {
-    "electron": "^30.0.0"
+    "vite": "^7.0.0"
   }
 }

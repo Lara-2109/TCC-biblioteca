@@ -1,63 +1,814 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <title>🌸 TrocaBook 💜</title>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TrocaBook 💜</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="icon" href="icon.png">
 </head>
 
 <body>
 
-<header>
-  <h1>📚 TrocaBook 💜</h1>
-  <p>Compartilhe livros, ganhe pontos e explore a comunidade!</p>
+<header class="topo">
 
-  <nav>
-    <a href="#">Catálogo</a>
-    <a href="#">Mapa</a>
-    <a href="#">Gamificação</a>
-  </nav>
+    <div class="logo-area">
+
+        <!-- ÁREA RESERVADA PARA A LOGO -->
+        <div class="logo-placeholder">
+            <span>📚</span>
+        </div>
+
+        <div>
+            <h1>TrocaBook 💜</h1>
+            <p>Uma comunidade feita para quem ama livros.</p>
+        </div>
+
+    </div>
+
+    <nav class="menu">
+
+        <a href="#catalogo">📚 Catálogo</a>
+        <a href="#clube">👥 Clube do Livro</a>
+        <a href="#pdfs">📄 Biblioteca Digital</a>
+        <a href="#mapa">🗺️ Mapa</a>
+        <a href="#gamificacao">🎮 Gamificação</a>
+
+        <button id="btnLogin" class="btn-menu">
+            👤 Entrar
+        </button>
+
+    </nav>
+
 </header>
 
-<div class="section">
-  <h2>📚 Catálogo de Livros</h2>
 
-  <div class="filtros">
-    <input id="buscaTitulo" type="text" placeholder="Buscar por título">
-    <input id="buscaAutor" type="text" placeholder="Buscar por autor">
+<main>
 
-    <select id="buscaGenero">
-      <option>Todos os gêneros</option>
-      <option>Romance</option>
-      <option>Terror</option>
-      <option>Ficção</option>
-    </select>
+    <!-- HERO -->
 
-    <button id="btnBuscar">Buscar</button>
-  </div>
+    <section class="hero">
 
-  <div class="livros"></div>
+        <div class="hero-text">
+
+            <span class="badge">
+                💜 Comunidade literária
+            </span>
+
+            <h2>
+                Compartilhe livros.<br>
+                Conheça pessoas.<br>
+                Descubra histórias.
+            </h2>
+
+            <p>
+                Venda, compre, troque e empreste livros com outros
+                leitores da comunidade TrocaBook.
+            </p>
+
+            <div class="hero-buttons">
+
+                <button
+                    class="btn-primary"
+                    onclick="document.getElementById('catalogo').scrollIntoView()">
+                    Explorar livros
+                </button>
+
+                <button
+                    class="btn-secondary"
+                    onclick="abrirModal('modalCadastroLivro')">
+                    Cadastrar meu livro
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="hero-card">
+
+            <div class="floating-book">📚</div>
+
+            <h3>Seu próximo livro pode estar aqui.</h3>
+
+            <p>
+                Encontre leitores próximos e faça novas trocas.
+            </p>
+
+            <div class="mini-stats">
+
+                <div>
+                    <strong id="totalLivrosHero">0</strong>
+                    <span>Livros</span>
+                </div>
+
+                <div>
+                    <strong id="totalUsuariosHero">0</strong>
+                    <span>Leitores</span>
+                </div>
+
+                <div>
+                    <strong id="totalClubesHero">3</strong>
+                    <span>Clubes</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CATÁLOGO -->
+
+    <section id="catalogo" class="section-card">
+
+        <div class="section-title">
+
+            <div>
+                <span class="section-icon">📚</span>
+
+                <div>
+                    <h2>Catálogo de Livros</h2>
+                    <p>Encontre seu próximo livro ou coloque um dos seus para circular.</p>
+                </div>
+            </div>
+
+            <button
+                class="btn-primary"
+                onclick="abrirModal('modalCadastroLivro')">
+                + Cadastrar livro
+            </button>
+
+        </div>
+
+
+        <div class="filtros">
+
+            <input
+                type="text"
+                id="buscaTitulo"
+                placeholder="🔎 Buscar por título">
+
+            <input
+                type="text"
+                id="buscaAutor"
+                placeholder="Buscar por autor">
+
+            <select id="filtroGenero">
+
+                <option value="">Todos os gêneros</option>
+                <option>Romance</option>
+                <option>Ficção</option>
+                <option>Fantasia</option>
+                <option>Terror</option>
+                <option>Mangá</option>
+                <option>Suspense</option>
+                <option>Biografia</option>
+                <option>História</option>
+
+            </select>
+
+            <select id="filtroTipo">
+
+                <option value="">Comprar / Trocar / Vender</option>
+                <option value="Venda">Venda</option>
+                <option value="Troca">Troca</option>
+                <option value="Doação">Doação</option>
+
+            </select>
+
+            <button
+                class="btn-primary"
+                onclick="filtrarLivros()">
+                Buscar
+            </button>
+
+        </div>
+
+
+        <div id="listaLivros" class="books-grid"></div>
+
+    </section>
+
+
+    <!-- CLUBE DO LIVRO -->
+
+    <section id="clube" class="section-card">
+
+        <div class="section-title">
+
+            <div>
+                <span class="section-icon">👥</span>
+
+                <div>
+                    <h2>Clube do Livro Virtual</h2>
+                    <p>Leia junto com outras pessoas e participe das discussões.</p>
+                </div>
+            </div>
+
+            <button
+                class="btn-primary"
+                onclick="entrarClube()">
+                Criar / participar
+            </button>
+
+        </div>
+
+
+        <div class="club-grid">
+
+            <article class="club-card destaque">
+
+                <div class="club-header">
+                    <span class="club-icon">📖</span>
+                    <span class="club-status">EM DESTAQUE</span>
+                </div>
+
+                <h3>Clássicos da Literatura</h3>
+
+                <p>
+                    Um espaço para discutir grandes clássicos,
+                    personagens e finais inesquecíveis.
+                </p>
+
+                <div class="club-info">
+                    👥 128 membros
+                    <br>
+                    📅 Próximo encontro: sexta-feira
+                </div>
+
+                <button class="btn-primary" onclick="entrarClube()">
+                    Participar do clube
+                </button>
+
+            </article>
+
+
+            <article class="club-card">
+
+                <div class="club-header">
+                    <span class="club-icon">🐉</span>
+                    <span class="club-status aberto">ABERTO</span>
+                </div>
+
+                <h3>Fantasia & Magia</h3>
+
+                <p>
+                    Para quem gosta de mundos fantásticos,
+                    magia e aventuras.
+                </p>
+
+                <div class="club-info">
+                    👥 94 membros
+                    <br>
+                    📅 Próximo encontro: domingo
+                </div>
+
+                <button class="btn-secondary" onclick="entrarClube()">
+                    Participar
+                </button>
+
+            </article>
+
+
+            <article class="club-card">
+
+                <div class="club-header">
+                    <span class="club-icon">🕯️</span>
+                    <span class="club-status aberto">ABERTO</span>
+                </div>
+
+                <h3>Terror & Suspense</h3>
+
+                <p>
+                    Histórias assustadoras, mistérios e
+                    finais que ninguém esperava.
+                </p>
+
+                <div class="club-info">
+                    👥 76 membros
+                    <br>
+                    📅 Próximo encontro: quarta-feira
+                </div>
+
+                <button class="btn-secondary" onclick="entrarClube()">
+                    Participar
+                </button>
+
+            </article>
+
+        </div>
+
+
+        <div class="discussion">
+
+            <h3>💬 Discussão da semana</h3>
+
+            <div class="discussion-box">
+
+                <div class="avatar">M</div>
+
+                <div class="discussion-content">
+
+                    <strong>Mariana</strong>
+
+                    <p>
+                        Qual livro vocês acham que todo mundo deveria
+                        ler pelo menos uma vez?
+                    </p>
+
+                    <div class="discussion-actions">
+                        ❤️ 24 &nbsp;&nbsp;
+                        💬 12 comentários
+                    </div>
+
+                </div>
+
+            </div>
+
+            <button
+                class="btn-secondary"
+                onclick="abrirLogin()">
+                Participar da discussão
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- BIBLIOTECA DIGITAL -->
+
+    <section id="pdfs" class="section-card">
+
+        <div class="section-title">
+
+            <div>
+                <span class="section-icon">📄</span>
+
+                <div>
+                    <h2>Biblioteca Digital</h2>
+                    <p>Livros e mangás disponíveis para empréstimo.</p>
+                </div>
+            </div>
+
+            <button
+                class="btn-primary"
+                onclick="abrirModal('modalPDF')">
+                + Adicionar PDF
+            </button>
+
+        </div>
+
+
+        <div class="digital-warning">
+            ⚠️ Compartilhe somente arquivos que você tenha autorização
+            para disponibilizar ou obras de domínio público.
+        </div>
+
+
+        <div id="listaPDFs" class="pdf-grid"></div>
+
+    </section>
+
+
+    <!-- MAPA -->
+
+    <section id="mapa" class="section-card">
+
+        <div class="section-title">
+
+            <div>
+                <span class="section-icon">🗺️</span>
+
+                <div>
+                    <h2>Mapa de Livros Próximos</h2>
+                    <p>Veja leitores e pontos de troca próximos a você.</p>
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="map-placeholder">
+
+            <div class="map-content">
+
+                <div class="map-pin pin1">📍</div>
+                <div class="map-pin pin2">📍</div>
+                <div class="map-pin pin3">📍</div>
+                <div class="map-pin pin4">📍</div>
+
+                <div class="map-center">
+                    <span>🗺️</span>
+                    <h3>Mapa da comunidade</h3>
+                    <p>
+                        Aqui poderá ser integrado Google Maps,
+                        OpenStreetMap ou Mapbox.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- GAMIFICAÇÃO -->
+
+    <section id="gamificacao" class="section-card">
+
+        <div class="section-title">
+
+            <div>
+                <span class="section-icon">🎮</span>
+
+                <div>
+                    <h2>Gamificação</h2>
+                    <p>Leia, compartilhe e ganhe pontos.</p>
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="gamification-grid">
+
+            <div class="points-card">
+
+                <span>⭐</span>
+
+                <div>
+                    <small>SEUS PONTOS</small>
+                    <strong id="userPoints">150</strong>
+                </div>
+
+            </div>
+
+
+            <div class="level-card">
+
+                <div class="level-top">
+                    <strong>📚 Leitor Entusiasta</strong>
+                    <span>Nível 3</span>
+                </div>
+
+                <div class="progress">
+                    <div style="width: 68%"></div>
+                </div>
+
+                <small>
+                    340 / 500 pontos para o próximo nível
+                </small>
+
+            </div>
+
+
+            <div class="achievement">
+
+                <span>🏆</span>
+
+                <div>
+                    <strong>Leitor Social</strong>
+                    <p>Faça 5 trocas de livros.</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="footer-logo">
+        <div class="logo-placeholder small">📚</div>
+        <strong>TrocaBook 💜</strong>
+    </div>
+
+    <p>
+        Uma comunidade para transformar livros em novas histórias.
+    </p>
+
+    <div class="footer-links">
+        <a href="#catalogo">Catálogo</a>
+        <a href="#clube">Clube do Livro</a>
+        <a href="#pdfs">Biblioteca</a>
+        <a href="#gamificacao">Gamificação</a>
+    </div>
+
+    <small>
+        © 2026 TrocaBook — Protótipo
+    </small>
+
+</footer>
+
+
+<!-- MODAL LOGIN -->
+
+<div id="modalLogin" class="modal">
+
+    <div class="modal-box">
+
+        <button class="close" onclick="fecharModais()">×</button>
+
+        <div class="modal-icon">👤</div>
+
+        <h2>Entrar na TrocaBook</h2>
+
+        <p>Entre para participar da comunidade.</p>
+
+        <form id="formLogin">
+
+            <label>E-mail</label>
+
+            <input
+                type="email"
+                id="loginEmail"
+                required
+                placeholder="seu@email.com">
+
+            <label>Senha</label>
+
+            <input
+                type="password"
+                id="loginSenha"
+                required
+                placeholder="••••••••">
+
+            <button class="btn-primary full">
+                Entrar
+            </button>
+
+        </form>
+
+        <p class="modal-footer">
+            Ainda não possui uma conta?
+            <button onclick="trocarParaCadastro()">
+                Cadastre-se
+            </button>
+        </p>
+
+    </div>
+
 </div>
 
-<div class="section">
-  <h2>🗺️ Mapa de Livros Próximos</h2>
-  <div id="map"></div>
+
+<!-- MODAL CADASTRO -->
+
+<div id="modalCadastro" class="modal">
+
+    <div class="modal-box">
+
+        <button class="close" onclick="fecharModais()">×</button>
+
+        <div class="modal-icon">💜</div>
+
+        <h2>Criar conta</h2>
+
+        <p>Faça parte da comunidade TrocaBook.</p>
+
+        <form id="formCadastro">
+
+            <label>Nome</label>
+
+            <input
+                type="text"
+                id="cadNome"
+                required
+                placeholder="Seu nome">
+
+            <label>E-mail</label>
+
+            <input
+                type="email"
+                id="cadEmail"
+                required
+                placeholder="seu@email.com">
+
+            <label>Senha</label>
+
+            <input
+                type="password"
+                id="cadSenha"
+                required
+                minlength="4"
+                placeholder="Crie uma senha">
+
+            <button class="btn-primary full">
+                Criar conta
+            </button>
+
+        </form>
+
+    </div>
+
 </div>
 
-<div class="section">
-  <h2>🏆 Gamificação</h2>
-  <p>Seus pontos: <strong id="pontos">0</strong></p>
 
-  <p>Nível: Iniciante</p>
-  <div class="progress-bar">
-    <div class="progress" id="barra"></div>
-  </div>
+<!-- MODAL CADASTRO DE LIVRO -->
+
+<div id="modalCadastroLivro" class="modal">
+
+    <div class="modal-box large">
+
+        <button class="close" onclick="fecharModais()">×</button>
+
+        <div class="modal-icon">📚</div>
+
+        <h2>Cadastrar livro</h2>
+
+        <p>
+            Coloque um livro para venda, troca ou doação.
+        </p>
+
+        <form id="formLivro">
+
+            <div class="form-grid">
+
+                <div>
+
+                    <label>Título</label>
+
+                    <input
+                        id="livroTitulo"
+                        required
+                        placeholder="Ex.: Dom Casmurro">
+
+                </div>
+
+                <div>
+
+                    <label>Autor</label>
+
+                    <input
+                        id="livroAutor"
+                        required
+                        placeholder="Ex.: Machado de Assis">
+
+                </div>
+
+                <div>
+
+                    <label>Gênero</label>
+
+                    <select id="livroGenero" required>
+
+                        <option value="">Selecione</option>
+                        <option>Romance</option>
+                        <option>Ficção</option>
+                        <option>Fantasia</option>
+                        <option>Terror</option>
+                        <option>Mangá</option>
+                        <option>Suspense</option>
+                        <option>Biografia</option>
+                        <option>História</option>
+
+                    </select>
+
+                </div>
+
+                <div>
+
+                    <label>Tipo de anúncio</label>
+
+                    <select id="livroTipo" required>
+
+                        <option value="Venda">Venda</option>
+                        <option value="Troca">Troca</option>
+                        <option value="Doação">Doação</option>
+
+                    </select>
+
+                </div>
+
+                <div>
+
+                    <label>Preço</label>
+
+                    <input
+                        type="number"
+                        id="livroPreco"
+                        min="0"
+                        step="0.01"
+                        placeholder="R$ 0,00">
+
+                </div>
+
+                <div>
+
+                    <label>Localização</label>
+
+                    <input
+                        id="livroLocal"
+                        placeholder="Ex.: São Paulo - SP">
+
+                </div>
+
+            </div>
+
+            <label>Descrição</label>
+
+            <textarea
+                id="livroDescricao"
+                rows="4"
+                placeholder="Conte um pouco sobre o estado do livro..."></textarea>
+
+
+            <label>Imagem da capa</label>
+
+            <input
+                type="file"
+                id="livroImagem"
+                accept="image/*">
+
+
+            <button class="btn-primary full">
+                Publicar livro
+            </button>
+
+        </form>
+
+    </div>
+
 </div>
+
+
+<!-- MODAL PDF -->
+
+<div id="modalPDF" class="modal">
+
+    <div class="modal-box large">
+
+        <button class="close" onclick="fecharModais()">×</button>
+
+        <div class="modal-icon">📄</div>
+
+        <h2>Adicionar à Biblioteca Digital</h2>
+
+        <p>
+            Disponibilize uma obra autorizada para empréstimo.
+        </p>
+
+        <form id="formPDF">
+
+            <label>Título</label>
+
+            <input
+                id="pdfTitulo"
+                required
+                placeholder="Nome do livro ou mangá">
+
+            <label>Autor</label>
+
+            <input
+                id="pdfAutor"
+                required
+                placeholder="Autor / Mangaká">
+
+            <label>Tipo</label>
+
+            <select id="pdfTipo">
+
+                <option>Livro</option>
+                <option>Mangá</option>
+
+            </select>
+
+            <label>Arquivo PDF</label>
+
+            <input
+                type="file"
+                id="pdfArquivo"
+                accept=".pdf"
+                required>
+
+            <button class="btn-primary full">
+                Adicionar PDF
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- TOAST -->
+
+<div id="toast" class="toast"></div>
+
 
 <script src="script.js"></script>
-
-<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
-<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
 
 </body>
 </html>
